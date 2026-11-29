@@ -1,0 +1,85 @@
+/* CommonPot — the Delgado household budget.
+   Cream paper, deep green, terracotta: a kitchen-table ledger, not a bank. */
+:root {
+  --paper: #faf6ef; --card: #fffdf8; --ink: #22312b; --muted: #6b6257;
+  --green: #1d4d3b; --green-soft: #e4ece7; --terra: #c96f3f; --gold: #d9a441;
+  --line: #e3d9c8; --neg: #a33d2a; --pos: #1d4d3b;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink);
+  font: 16px/1.55 Georgia, "Times New Roman", serif; }
+h1, h2, h3, .card strong, .btn, .nav a, button { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+a { color: var(--green); }
+.hero { background: var(--green); color: #f4efe4; padding: 34px 22px 0; }
+.hero h1 { font-family: Georgia, serif; font-size: clamp(30px, 5vw, 46px); line-height: 1.12;
+  margin: 8px auto 10px; max-width: 1020px; }
+.kicker { margin: 0 auto; max-width: 1020px; font-family: system-ui, sans-serif;
+  letter-spacing: .14em; text-transform: uppercase; font-size: 12px; color: var(--gold); }
+.lede { margin: 0 auto 22px; max-width: 1020px; font-size: 18px; color: #e8e2d2; }
+.nav { display: flex; flex-wrap: wrap; gap: 4px; max-width: 1020px; margin: 0 auto; }
+.nav a { color: #dfe8dd; text-decoration: none; padding: 10px 13px; border-radius: 8px 8px 0 0; font-size: 14px; }
+.nav a:hover { background: #2a6350; }
+.nav a.on { background: var(--paper); color: var(--green); font-weight: 700; }
+main { max-width: 1020px; margin: 0 auto; padding: 26px 22px 10px; }
+section { margin-bottom: 34px; }
+h2 { font-size: 24px; margin: 0 0 8px; color: var(--green); }
+.hint { color: var(--muted); font-size: 14px; margin: 0 0 14px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
+.card-label { display: block; font-family: system-ui, sans-serif; font-size: 12px;
+  letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+.card strong { display: block; font-size: 26px; color: var(--green); }
+.card.big strong { font-size: 32px; }
+.card p { margin: 6px 0 0; color: var(--muted); font-size: 14px; }
+.bar-row { display: grid; grid-template-columns: 170px 1fr 90px; gap: 10px; align-items: center; margin: 9px 0; }
+.bar-label { font-family: system-ui, sans-serif; font-size: 14px; }
+.bar-track { background: var(--green-soft); border-radius: 6px; height: 18px; overflow: hidden; }
+.bar-fill { display: block; height: 100%; background: var(--green); border-radius: 6px; }
+.bar-value { text-align: right; font-weight: 700; font-family: system-ui, sans-serif; font-size: 14px; }
+table { width: 100%; border-collapse: collapse; background: var(--card);
+  border: 1px solid var(--line); border-radius: 10px; overflow: hidden; font-size: 15px; }
+th, td { padding: 9px 12px; text-align: left; border-bottom: 1px solid var(--line); }
+th { background: var(--green-soft); font-family: system-ui, sans-serif; font-size: 13px; }
+td:last-child, th:last-child { text-align: right; }
+tr:last-child td { border-bottom: 0; }
+.neg { color: var(--neg); } .pos { color: var(--pos); }
+.total-strip { display: flex; flex-wrap: wrap; gap: 26px; background: var(--green); color: #f4efe4;
+  border-radius: 12px; padding: 16px 20px; font-family: system-ui, sans-serif; }
+.btn { display: inline-block; background: var(--terra); color: #fff; text-decoration: none;
+  padding: 11px 18px; border-radius: 9px; font-weight: 700; border: 0; cursor: pointer; }
+.btn:hover { background: #b25f33; }
+.goal { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; margin-bottom: 12px; }
+.goals { display: grid; gap: 0; }
+.goal-head { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  font-family: system-ui, sans-serif; font-size: 15px; }
+.goal-head span { color: var(--muted); }
+.goal-track { background: var(--green-soft); border-radius: 6px; height: 16px; overflow: hidden; margin: 10px 0 8px; }
+.goal-fill { display: block; height: 100%; background: var(--terra); border-radius: 6px; }
+.goal-note { margin: 0; color: var(--muted); font-size: 14px; }
+.env { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; margin-bottom: 10px; }
+.env-head { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  font-family: system-ui, sans-serif; font-size: 15px; margin-bottom: 8px; }
+.week-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+.week-tabs button { font-family: system-ui, sans-serif; font-size: 14px; padding: 9px 14px;
+  border: 1px solid var(--line); border-radius: 20px; background: var(--card); cursor: pointer; color: var(--ink); }
+.week-tabs button.on { background: var(--green); color: #fff; border-color: var(--green); font-weight: 700; }
+.month-row { display: grid; grid-template-columns: 150px 1fr; gap: 12px; align-items: start; margin: 12px 0; }
+.month-bars { display: grid; gap: 4px; }
+.month-bar { display: grid; grid-template-columns: 1fr 150px; gap: 8px; align-items: center; }
+.month-bar i { display: block; height: 14px; border-radius: 4px; }
+.month-bar b { font-family: system-ui, sans-serif; font-size: 13px; font-weight: 600; }
+.lessons li, .rules li { margin-bottom: 10px; }
+.snow-svg { width: 100%; height: auto; background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
+form#add-entry { display: grid; gap: 12px; background: var(--card); border: 1px solid var(--line);
+  border-radius: 12px; padding: 18px; max-width: 560px; }
+form#add-entry label { font-family: system-ui, sans-serif; font-size: 14px; display: grid; gap: 5px; }
+form#add-entry input, form#add-entry select { font: 15px system-ui, sans-serif; padding: 9px 11px;
+  border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+footer { max-width: 1020px; margin: 0 auto; padding: 0 22px 34px; color: var(--muted); font-size: 14px; }
+@media (max-width: 640px) {
+  .bar-row { grid-template-columns: 110px 1fr 74px; }
+  .month-row { grid-template-columns: 1fr; }
+  .month-bar { grid-template-columns: 1fr 130px; }
+  .card strong { font-size: 23px; }
+  body { font-size: 15px; }
+}
